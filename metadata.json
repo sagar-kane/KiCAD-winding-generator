@@ -1,0 +1,31 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v2",
+  "name": "Spiral Winding Generator",
+  "description": "Native wxPython multi-layer PCB spiral track or zone generator (IPC API)",
+  "description_full": "Generates multi-layer PCB spiral windings (Circular/Archimedean, Octagonal, and Square/Rectangular) using KiCad's modern IPC API (kicad-python).\n\nFeatures:\n- Auto-populate layer count from Board Setup copper stackup or visible PCB Editor layers\n- Live synchronization between total turns, turns per layer, and custom turns per layer\n- Variable trace width optimization (ID -> OD) minimizing DCR and maximizing current capacity\n- Series (additive magnetic flux), Parallel, and Independent multi-layer modes\n- DRC-aware through-hole via staggering or Blind/Buried vias\n- Single undoable commit, KiCad Grouping, net assignment, and live 2D preview\n\nVersion 1.2.0: retains the Gemini geometry and turn-allocation engine, with native wxPython controls, selectable native copper tracks or editable copper zones (default), and a Dwgs.User center snap reference. Optional board refill after placement in zone mode.\n\nVersion 1.3.0 adds a geometric progression width mode adapted from python-planar-magnetics, per-layer physical copper thickness via IPC, manual oz override/fallback, and layer-resolved DCR and approximate ampacity.\n\nVersion 1.4.0 defaults to the upstream python-planar-magnetics concentric arc polygon with straight transition edges and open inner/outer ends on every layer. No vias are generated in this mode. Circular, whole-turn zones use the original geometric radii with a 1 um maximum chord sagitta. Legacy shapes, fractional turns, tracks and optional stitching remain available when GitHub outline is unchecked.",
+  "identifier": "com.github.kicad-spiral-winding.generator",
+  "type": "plugin",
+  "author": {
+    "name": "KiCad Spiral Winding Contributors",
+    "contact": {
+      "web": "https://github.com/kicad-spiral-winding/generator"
+    }
+  },
+  "license": "MIT",
+  "resources": {
+    "homepage": "https://github.com/kicad-spiral-winding/generator"
+  },
+  "versions": [
+    {
+      "version": "1.4.0",
+      "status": "testing",
+      "kicad_version": "10.99",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "runtime": "ipc"
+    }
+  ]
+}
