@@ -1,0 +1,30 @@
+{
+  "$schema": "https://go.kicad.org/api/schemas/v1",
+  "identifier": "com.github.kicad-spiral-winding.generator",
+  "name": "Spiral Winding Generator",
+  "description": "Generate multi-layer PCB spiral copper tracks or zones with native wxPython UI, custom layer turns, variable widths, and center snap reference.",
+  "runtime": {
+    "type": "python",
+    "min_version": "3.10"
+  },
+  "actions": [
+    {
+      "identifier": "spiral_winding.generate",
+      "name": "Spiral Winding Generator",
+      "description": "Generate multi-layer spiral copper tracks or zones and a center snap reference on the active PCB",
+      "show-button": true,
+      "scopes": [
+        "pcb"
+      ],
+      "entrypoint": "entrypoint.py",
+      "icons-light": [
+        "resources/icon_24.png",
+        "resources/icon_48.png"
+      ],
+      "icons-dark": [
+        "resources/icon_24.png",
+        "resources/icon_48.png"
+      ]
+    }
+  ]
+}
